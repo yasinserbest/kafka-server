@@ -5,7 +5,13 @@ echo "Generated Cluster ID: $KAFKA_CLUSTER_ID"
 #sonrada o broker için storage alanı belirtmen lazım
 "$KAFKA_HOME"/bin/kafka-storage format \
   --cluster-id "$KAFKA_CLUSTER_ID" \
-  --config "$KAFKA_HOME"/etc/kafka/server.properties
+  --config "$KAFKA_HOME"/etc/kafka/server-1.properties
 
+"$KAFKA_HOME"/bin/kafka-storage format \
+  --cluster-id "$KAFKA_CLUSTER_ID" \
+  --config "$KAFKA_HOME"/etc/kafka/server-2.properties
 
+"$KAFKA_HOME"/bin/kafka-storage format \
+  --cluster-id "$KAFKA_CLUSTER_ID" \
+  --config "$KAFKA_HOME"/etc/kafka/server-3.properties
 echo "OK"
